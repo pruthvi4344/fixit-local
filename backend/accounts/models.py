@@ -37,6 +37,10 @@ class ProviderProfile(models.Model):
     # These stay empty until the provider fills in the verification form.
     business_name = models.CharField(max_length=150, blank=True)
     categories = models.ManyToManyField(ServiceCategory, blank=True, related_name="providers")
+    # The town the provider is based in, like "Windsor".
+    # db_default lets the database fill in "" by itself, so older code that
+    # doesn't know about this field can still save profiles.
+    city = models.CharField(max_length=100, blank=True, default="", db_default="")
     service_area = models.CharField(max_length=150, blank=True)
     years_experience = models.PositiveSmallIntegerField(null=True, blank=True)
     bio = models.TextField(blank=True)

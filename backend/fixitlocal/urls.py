@@ -18,6 +18,7 @@ urlpatterns = [
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 # Catch-all: let React Router handle any other path.
+# "admin" has no slash here, so /admin is left for Django, which adds the slash.
 urlpatterns += [
-    re_path(r"^(?!api/|admin/|static/|media/).*$", TemplateView.as_view(template_name="index.html")),
+    re_path(r"^(?!api/|admin|static/|media/).*$", TemplateView.as_view(template_name="index.html")),
 ]
