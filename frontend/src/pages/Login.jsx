@@ -51,6 +51,12 @@ export default function Login() {
           <Form.Control type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
         </Form.Group>
 
+        <div className="text-end mb-4">
+          <Link to="/forgot-password" className="text-orange small">
+            Forgot password?
+          </Link>
+        </div>
+
         <Button type="submit" className="btn-orange w-100 py-2" disabled={saving}>
           {saving ? 'Logging in...' : 'Log In'}
         </Button>
