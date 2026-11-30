@@ -18,6 +18,7 @@ import UserHistory from './pages/UserHistory.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Team from './pages/Team.jsx'
+import StaffVerification from './pages/StaffVerification.jsx'
 import client from './api/client.js'
 
 // Scroll to #section links (e.g. /#services), or to the top on page change.
@@ -77,6 +78,11 @@ export default function App() {
 
             <Route element={<ProtectedRoute role="provider" />}>
               <Route path="/dashboard" element={<ProviderDashboard />} />
+            </Route>
+            
+            {/* Staff only: accept or reject providers */}
+            <Route element={<ProtectedRoute staff />}>
+              <Route path="/staff/verification" element={<StaffVerification />} />
             </Route>
           </Route>
         </Routes>

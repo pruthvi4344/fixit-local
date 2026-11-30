@@ -22,7 +22,9 @@ const customerLinks = [
   { label: 'Favourites', to: '/favourites' },
   { label: 'History', to: '/history' },
 ]
-
+const staffLinks = [
+  { label: 'Verify providers', to: '/staff/verification' },
+]
 const providerLinks = [
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'History', to: '/history' },
@@ -33,12 +35,10 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { pathname, hash } = useLocation()
   const navigate = useNavigate()
-  const { user, setUser, isProvider } = useAuth()
-
+  const { user, setUser, isProvider, isStaff } = useAuth()
   const current = pathname + hash
   const active = links.find((l) => l.to === current)?.label ?? (pathname === '/' ? 'Home' : null)
-  const accountLinks = isProvider ? providerLinks : customerLinks
-
+  const accountLinks = isStaff ? staffLinks : isProvider ? providerLinks : customerLinks
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()

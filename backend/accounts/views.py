@@ -13,6 +13,7 @@ from .serializers import (
     LoginSerializer,
     ProviderProfileSerializer,
     RegisterSerializer,
+    StaffProviderSerializer,
     user_data,
 )
 
@@ -118,3 +119,58 @@ class ProviderDocumentView(APIView):
         if not profile.id_document:
             raise Http404
         return FileResponse(profile.id_document.open("rb"), as_attachment=True)
+
+
+
+# ---------- Staff verification page ----------
+# Only staff users (is_staff=True) can use these. IsAdminUser checks that.
+
+
+class StaffProviderListView(generics.ListAPIView):
+    """GET /api/accounts/staff/providers/?status=pending  ->  the cards for one tab."""
+
+    serializer_class = StaffProviderSerializer
+    permission_classes = [IsAdminUser]
+
+    def get_queryset(self):
+        status_name = self.request.GET.get("status", ProviderProfile.Status.PENDING)
+        return (
+            ProviderProfile.objects.filter(status=status_name)
+            .select_related("user")
+            .prefetch_related("categories")
+            .order_by("business_name")
+        )
+
+
+class StaffApproveView(APIView):
+    """POST /api/accounts/staff/providers/<id>/approve/  ->  status becomes Verified."""
+
+    permission_classes = [IsAdminUser]
+
+    def post(self, request, pk):
+        profile = get_object_or_404(ProviderProfile, pk=pk)
+        if profile.status != ProviderProfile.Status.PENDING:
+            return Response({"detail": "Only pending providers can be approved."}, status=status.HTTP_400_BAD_REQUEST)
+        profile.status = ProviderProfile.Status.VERIFIED
+        profile.rejection_reason = ""
+        profile.save()
+        return Response(StaffProviderSerializer(profile, context={"request": request}).data)
+
+
+class StaffRejectView(APIView):
+    """POST /api/accounts/staff/providers/<id>/reject/ {"reason": "..."}  ->  status becomes Rejected."""
+
+    permission_classes = [IsAdminUser]
+
+    def post(self, request, pk):
+        profile = get_object_or_404(ProviderProfile, pk=pk)
+        if profile.status != ProviderProfile.Status.PENDING:
+            return Response({"detail": "Only pending providers can be rejected."}, status=status.HTTP_400_BAD_REQUEST)
+        reason = request.data.get("reason", "").strip()
+        if not reason:
+            # The provider needs to know what to fix.
+            return Response({"reason": ["Please give a reason so the provider can fix it."]}, status=status.HTTP_400_BAD_REQUEST)
+        profile.status = ProviderProfile.Status.REJECTED
+        profile.rejection_reason = reason
+        profile.save()
+        return Response(StaffProviderSerializer(profile, context={"request": request}).data)

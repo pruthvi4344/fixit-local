@@ -989,3 +989,8 @@ main { background: #fff; }
   .footer-links.two-col { columns: 1; }
   .container-xl { padding-left: 16px; padding-right: 16px; }
 }
+
+
+/* ---------- Staff verification page ---------- */
+.staff-tabs .nav-link { color: var(--navy); font-weight: 600; }
+.staff-tabs .nav-link.active { color: var(--orange); }

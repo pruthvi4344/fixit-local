@@ -5,6 +5,7 @@ const AuthContext = createContext(null)
 
 // Where each kind of user lands after logging in.
 export function homeFor(user) {
+  if (user.is_staff) return '/staff/verification'
   if (user.role === 'provider') return '/dashboard'
   if (user.role === 'customer') return '/services'
   return '/'
@@ -30,6 +31,7 @@ export function AuthProvider({ children }) {
     loading,
     isCustomer: user?.role === 'customer',
     isProvider: user?.role === 'provider',
+    isStaff: Boolean(user?.is_staff),
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
