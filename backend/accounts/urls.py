@@ -9,5 +9,9 @@ urlpatterns = [
     path("me/", views.MeView.as_view()),
     path("provider/profile/", views.ProviderProfileView.as_view()),
     path("providers/<int:pk>/id-document/", views.ProviderDocumentView.as_view(), name="provider-id-document"),
+    # Staff verification page
+    path("staff/providers/", views.StaffProviderListView.as_view()),
+    path("staff/providers/<int:pk>/approve/", views.StaffApproveView.as_view()),
+    path("staff/providers/<int:pk>/reject/", views.StaffRejectView.as_view()),
     path('', include('django.contrib.auth.urls')),
 ]

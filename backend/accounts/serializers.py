@@ -28,6 +28,7 @@ def user_data(user):
         "name": user.first_name or user.username,
         "email": user.email,
         "role": get_role(user),
+        "is_staff": user.is_staff,  # staff see the verification page
     }
 
 
@@ -126,3 +127,24 @@ class ProviderProfileSerializer(serializers.ModelSerializer):
         if errors:
             raise serializers.ValidationError(errors)
         return data
+
+
+
+class StaffProviderSerializer(serializers.ModelSerializer):
+    """One provider card on the staff verification page."""
+
+    name = serializers.CharField(source="user.first_name")
+    email = serializers.EmailField(source="user.email")
+    categories = serializers.StringRelatedField(many=True)  # names, like "Plumbing"
+    status_label = serializers.CharField(source="get_status_display")
+    has_id_document = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ProviderProfile
+        fields = [
+            "id", "name", "email", "phone", "business_name", "categories", "city", "service_area",
+            "years_experience", "bio", "photo", "has_id_document", "status", "status_label", "rejection_reason",
+        ]
+
+    def get_has_id_document(self, profile):
+        return bool(profile.id_document)

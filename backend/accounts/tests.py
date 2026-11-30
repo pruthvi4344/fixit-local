@@ -218,3 +218,60 @@ class VerificationTests(APITestCase):
         }, format="multipart")
         self.profile.refresh_from_db()
         self.assertEqual(self.profile.status, "verified")
+
+
+class StaffVerificationPageTests(APITestCase):
+    """The staff page: tabs by status, approve, and reject with a reason."""
+
+    def setUp(self):
+        self.provider = User.objects.create_user("pro@example.com", "pro@example.com", PASSWORD, first_name="Pat")
+        self.profile = ProviderProfile.objects.create(
+            user=self.provider, phone="5195550100", business_name="Pat's Plumbing", status="pending"
+        )
+        User.objects.create_user("staff@example.com", "staff@example.com", PASSWORD, is_staff=True)
+        self.staff = APIClient()
+        self.staff.login(username="staff@example.com", password=PASSWORD)
+
+    def test_only_staff_can_open_the_page(self):
+        self.assertEqual(APIClient().get("/api/accounts/staff/providers/").status_code, 403)  # guest
+        provider = APIClient()
+        provider.login(username="pro@example.com", password=PASSWORD)
+        self.assertEqual(provider.get("/api/accounts/staff/providers/").status_code, 403)
+        self.assertEqual(provider.post(f"/api/accounts/staff/providers/{self.profile.pk}/approve/").status_code, 403)
+
+    def test_tabs_show_providers_by_status(self):
+        pending = self.staff.get("/api/accounts/staff/providers/?status=pending").json()
+        self.assertEqual([p["business_name"] for p in pending], ["Pat's Plumbing"])
+        self.assertEqual(self.staff.get("/api/accounts/staff/providers/?status=verified").json(), [])
+
+    def test_staff_flag_is_sent_to_react(self):
+        self.assertTrue(self.staff.get("/api/accounts/me/").data["user"]["is_staff"])
+
+    def test_approve_makes_provider_verified_and_searchable(self):
+        response = self.staff.post(f"/api/accounts/staff/providers/{self.profile.pk}/approve/")
+        self.assertEqual(response.status_code, 200)
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.status, "verified")
+        names = [p["name"] for p in APIClient().get("/api/services/providers/").json()]
+        self.assertIn("Pat's Plumbing", names)
+
+    def test_reject_needs_a_reason(self):
+        response = self.staff.post(f"/api/accounts/staff/providers/{self.profile.pk}/reject/", {"reason": "  "})
+        self.assertEqual(response.status_code, 400)
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.status, "pending")
+
+    def test_reject_saves_the_reason(self):
+        response = self.staff.post(
+            f"/api/accounts/staff/providers/{self.profile.pk}/reject/", {"reason": "ID photo is blurry"}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.status, "rejected")
+        self.assertEqual(self.profile.rejection_reason, "ID photo is blurry")
+
+    def test_only_pending_providers_can_be_decided(self):
+        self.profile.status = "verified"
+        self.profile.save()
+        response = self.staff.post(f"/api/accounts/staff/providers/{self.profile.pk}/reject/", {"reason": "x"})
+        self.assertEqual(response.status_code, 400)
