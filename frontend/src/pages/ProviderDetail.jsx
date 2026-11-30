@@ -2,11 +2,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FiArrowLeft, FiArrowRight, FiBriefcase, FiCheck, FiMapPin } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight, FiBriefcase, FiCheck, FiClock, FiHome, FiMapPin } from 'react-icons/fi'
 import { MdVerified } from 'react-icons/md'
 import client from '../api/client.js'
 import ProviderAvatar from '../components/ProviderAvatar.jsx'
-import { categoryIcon, formatPrice } from '../components/providerHelpers.js'
+import { categoryIcon, formatDuration, formatPrice } from '../components/providerHelpers.js'
 import { Float, Reveal } from '../components/shared.jsx'
 import SlotPicker from '../components/SlotPicker.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -85,7 +85,8 @@ export default function ProviderDetail() {
               <span className="verified-pill"><MdVerified /> Verified professional</span>
               <h1 className="page-hero-title profile-name">{provider.name}</h1>
               <ul className="provider-meta profile-meta list-unstyled">
-                <li><FiMapPin /> {provider.service_area}</li>
+                {provider.city && <li><FiHome /> Based in {provider.city}</li>}
+                <li><FiMapPin /> Serves {provider.service_area}</li>
                 <li><FiBriefcase /> {provider.years_experience} years of experience</li>
               </ul>
             </div>
@@ -134,7 +135,9 @@ export default function ProviderDetail() {
                   <img src={categoryIcon(service.category)} alt="" width="42" height="42" />
                   <div className="service-row-text">
                     <strong>{service.title}</strong>
-                    <small>{service.category}</small>
+                    <small>
+                      {service.category} · <FiClock /> {formatDuration(service.duration)}
+                    </small>
                   </div>
                   <span className="service-row-price">{formatPrice(service.price)}</span>
                 </motion.li>

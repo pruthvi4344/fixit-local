@@ -10,7 +10,7 @@ from .models import Service, ServiceCategory
 class ServiceCategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = ServiceCategory
-        fields = ["id", "name"]
+        fields = ["id", "name", "icon", "description"]
 
 
 class ServiceSerializer(serializers.ModelSerializer):
@@ -20,7 +20,7 @@ class ServiceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Service
-        fields = ["id", "title", "category", "price", "description"]
+        fields = ["id", "title", "category", "price", "description", "duration"]
 
 
 class ProviderServiceSerializer(serializers.ModelSerializer):
@@ -44,7 +44,7 @@ class ProviderCardSerializer(serializers.ModelSerializer):
         model = ProviderProfile
         fields = [
             "id", "name", "photo", "is_verified", "categories",
-            "service_area", "years_experience", "bio", "starting_price",
+            "city", "service_area", "years_experience", "bio", "starting_price",
         ]
 
     def get_starting_price(self, provider):

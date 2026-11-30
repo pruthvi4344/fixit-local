@@ -29,11 +29,11 @@ class ProviderProfileAdmin(admin.ModelAdmin):
 
     # The admin only decides the status, the details are the provider's own.
     fields = [
-        "user", "phone", "business_name", "category_names", "service_area", "years_experience",
+        "user", "phone", "business_name", "category_names", "city", "service_area", "years_experience",
         "bio", "photo", "id_document_link", "status", "rejection_reason",
     ]
     readonly_fields = [
-        "user", "phone", "business_name", "category_names", "service_area", "years_experience",
+        "user", "phone", "business_name", "category_names", "city", "service_area", "years_experience",
         "bio", "photo", "id_document_link",
     ]
 

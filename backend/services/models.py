@@ -6,6 +6,9 @@ from django.db import models
 
 class ServiceCategory(models.Model):
     name = models.CharField(max_length=100, unique=True)
+    # Name of the icon picture the website shows, like "plumbing".
+    icon = models.CharField(max_length=50, blank=True, default="", db_default="")
+    description = models.TextField(blank=True, default="", db_default="")
 
     class Meta:
         ordering = ["name"]
@@ -24,6 +27,8 @@ class Service(models.Model):
     title = models.CharField(max_length=150)
     price = models.DecimalField(max_digits=8, decimal_places=2, validators=[MinValueValidator(0)])
     description = models.TextField(blank=True)
+    # How long the job usually takes, in minutes (60 = 1 hour).
+    duration = models.PositiveIntegerField(default=60, db_default=60)
 
     class Meta:
         ordering = ["price"]  # cheapest first

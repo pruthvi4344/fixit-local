@@ -3,77 +3,99 @@
     "model": "services.servicecategory",
     "pk": 1,
     "fields": {
-      "name": "Plumbing"
+      "name": "Plumbing",
+      "icon": "plumbing",
+      "description": "Leaks, blocked drains, toilets and water heaters."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 2,
     "fields": {
-      "name": "Electrical"
+      "name": "Electrical",
+      "icon": "electrical",
+      "description": "Lights, outlets, fans and safe wiring by licensed electricians."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 3,
     "fields": {
-      "name": "Cleaning"
+      "name": "Cleaning",
+      "icon": "cleaning",
+      "description": "Regular, deep and move-out cleaning for homes."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 4,
     "fields": {
-      "name": "Painting"
+      "name": "Painting",
+      "icon": "painting",
+      "description": "Interior and exterior painting with a clean finish."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 5,
     "fields": {
-      "name": "Carpentry"
+      "name": "Carpentry",
+      "icon": "carpentry",
+      "description": "Repairs, shelves, trim and custom woodwork."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 6,
     "fields": {
-      "name": "Appliance Repair"
+      "name": "Appliance Repair",
+      "icon": "appliance",
+      "description": "Washers, dryers, fridges and ovens fixed at home."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 7,
     "fields": {
-      "name": "HVAC"
+      "name": "HVAC",
+      "icon": "hvac",
+      "description": "Furnace and air conditioning tune-ups and repairs."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 8,
     "fields": {
-      "name": "Landscaping"
+      "name": "Landscaping",
+      "icon": "landscaping",
+      "description": "Lawn care, hedges and seasonal yard clean-ups."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 9,
     "fields": {
-      "name": "Handyman"
+      "name": "Handyman",
+      "icon": "handyman",
+      "description": "Small jobs around the house, done in one visit."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 10,
     "fields": {
-      "name": "Moving Help"
+      "name": "Moving Help",
+      "icon": "moving",
+      "description": "Careful movers for apartments and houses."
     }
   },
   {
     "model": "services.servicecategory",
     "pk": 11,
     "fields": {
-      "name": "Pest Control"
+      "name": "Pest Control",
+      "icon": "pest",
+      "description": "Safe treatment for ants, mice, wasps and more."
     }
   },
   {
@@ -99,7 +121,8 @@
       "service_area": "Windsor, LaSalle, Tecumseh",
       "years_experience": 14,
       "bio": "Family-run plumbers who show up on time and clean up after themselves. From a dripping tap to a full bathroom refit, we explain the price before we start.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -109,7 +132,8 @@
       "provider": 1001,
       "category": 1,
       "title": "Fix a leaking tap",
-      "price": "85.00"
+      "price": "85.00",
+      "duration": 60
     }
   },
   {
@@ -119,7 +143,8 @@
       "provider": 1001,
       "category": 1,
       "title": "Unblock a drain",
-      "price": "120.00"
+      "price": "120.00",
+      "duration": 90
     }
   },
   {
@@ -129,7 +154,8 @@
       "provider": 1001,
       "category": 1,
       "title": "Install a new toilet",
-      "price": "210.00"
+      "price": "210.00",
+      "duration": 150
     }
   },
   {
@@ -139,7 +165,8 @@
       "provider": 1001,
       "category": 1,
       "title": "Replace a water heater",
-      "price": "650.00"
+      "price": "650.00",
+      "duration": 240
     }
   },
   {
@@ -165,7 +192,8 @@
       "service_area": "Windsor, Tecumseh",
       "years_experience": 11,
       "bio": "Licensed electricians for homes of every age. We make old wiring safe, add the outlets you need, and leave everything tested and labelled.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -175,7 +203,8 @@
       "provider": 1002,
       "category": 2,
       "title": "Replace a light fixture",
-      "price": "95.00"
+      "price": "95.00",
+      "duration": 60
     }
   },
   {
@@ -185,7 +214,8 @@
       "provider": 1002,
       "category": 2,
       "title": "Install a new outlet",
-      "price": "130.00"
+      "price": "130.00",
+      "duration": 60
     }
   },
   {
@@ -195,7 +225,8 @@
       "provider": 1002,
       "category": 2,
       "title": "Fit a ceiling fan",
-      "price": "160.00"
+      "price": "160.00",
+      "duration": 90
     }
   },
   {
@@ -205,7 +236,8 @@
       "provider": 1002,
       "category": 2,
       "title": "Upgrade an electrical panel",
-      "price": "1400.00"
+      "price": "1400.00",
+      "duration": 480
     }
   },
   {
@@ -231,7 +263,8 @@
       "service_area": "Windsor, LaSalle, Amherstburg",
       "years_experience": 6,
       "bio": "Friendly, thorough home cleaning using products that are safe for kids and pets. Regular visits or a one-time deep clean, your choice.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -241,7 +274,8 @@
       "provider": 1003,
       "category": 3,
       "title": "Standard home clean",
-      "price": "110.00"
+      "price": "110.00",
+      "duration": 120
     }
   },
   {
@@ -251,7 +285,8 @@
       "provider": 1003,
       "category": 3,
       "title": "Deep clean",
-      "price": "220.00"
+      "price": "220.00",
+      "duration": 240
     }
   },
   {
@@ -261,7 +296,8 @@
       "provider": 1003,
       "category": 3,
       "title": "Move-out clean",
-      "price": "280.00"
+      "price": "280.00",
+      "duration": 300
     }
   },
   {
@@ -287,7 +323,8 @@
       "service_area": "Windsor, LaSalle",
       "years_experience": 9,
       "bio": "Careful interior and exterior painters. We protect your floors and furniture, fill the cracks, and finish clean straight lines.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -297,7 +334,8 @@
       "provider": 1004,
       "category": 4,
       "title": "Paint a single room",
-      "price": "320.00"
+      "price": "320.00",
+      "duration": 300
     }
   },
   {
@@ -307,7 +345,8 @@
       "provider": 1004,
       "category": 4,
       "title": "Paint a front door",
-      "price": "140.00"
+      "price": "140.00",
+      "duration": 120
     }
   },
   {
@@ -317,7 +356,8 @@
       "provider": 1004,
       "category": 4,
       "title": "Paint a whole apartment",
-      "price": "1250.00"
+      "price": "1250.00",
+      "duration": 960
     }
   },
   {
@@ -343,7 +383,8 @@
       "service_area": "Windsor, Tecumseh, Amherstburg",
       "years_experience": 17,
       "bio": "Custom shelves, repairs and trim work built to last. If it is made of wood, we can probably fix it or build it.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -353,7 +394,8 @@
       "provider": 1005,
       "category": 5,
       "title": "Repair a door or frame",
-      "price": "125.00"
+      "price": "125.00",
+      "duration": 90
     }
   },
   {
@@ -363,7 +405,8 @@
       "provider": 1005,
       "category": 5,
       "title": "Build custom shelves",
-      "price": "380.00"
+      "price": "380.00",
+      "duration": 240
     }
   },
   {
@@ -373,7 +416,8 @@
       "provider": 1005,
       "category": 5,
       "title": "Install baseboards",
-      "price": "460.00"
+      "price": "460.00",
+      "duration": 300
     }
   },
   {
@@ -399,7 +443,8 @@
       "service_area": "Windsor, LaSalle, Tecumseh",
       "years_experience": 12,
       "bio": "Same-week repairs for washers, dryers, fridges and ovens. Most jobs are finished in one visit because we carry common parts.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -409,7 +454,8 @@
       "provider": 1006,
       "category": 6,
       "title": "Diagnose an appliance",
-      "price": "75.00"
+      "price": "75.00",
+      "duration": 45
     }
   },
   {
@@ -419,7 +465,8 @@
       "provider": 1006,
       "category": 6,
       "title": "Repair a washer or dryer",
-      "price": "165.00"
+      "price": "165.00",
+      "duration": 90
     }
   },
   {
@@ -429,7 +476,8 @@
       "provider": 1006,
       "category": 6,
       "title": "Repair a fridge",
-      "price": "190.00"
+      "price": "190.00",
+      "duration": 120
     }
   },
   {
@@ -455,7 +503,8 @@
       "service_area": "Windsor, Tecumseh, Amherstburg",
       "years_experience": 15,
       "bio": "Heating and cooling you can rely on through Windsor summers and winters. Tune-ups, repairs and honest advice on when to replace.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -465,7 +514,8 @@
       "provider": 1007,
       "category": 7,
       "title": "Furnace tune-up",
-      "price": "129.00"
+      "price": "129.00",
+      "duration": 60
     }
   },
   {
@@ -475,7 +525,8 @@
       "provider": 1007,
       "category": 7,
       "title": "AC tune-up",
-      "price": "129.00"
+      "price": "129.00",
+      "duration": 60
     }
   },
   {
@@ -485,7 +536,8 @@
       "provider": 1007,
       "category": 7,
       "title": "Replace a thermostat",
-      "price": "175.00"
+      "price": "175.00",
+      "duration": 60
     }
   },
   {
@@ -495,7 +547,8 @@
       "provider": 1007,
       "category": 7,
       "title": "Repair a furnace",
-      "price": "320.00"
+      "price": "320.00",
+      "duration": 150
     }
   },
   {
@@ -521,7 +574,8 @@
       "service_area": "LaSalle, Amherstburg",
       "years_experience": 8,
       "bio": "Lawn care and garden tidy-ups that keep your yard looking great all season, plus spring and fall clean-ups.",
-      "status": "verified"
+      "status": "verified",
+      "city": "LaSalle"
     }
   },
   {
@@ -531,7 +585,8 @@
       "provider": 1008,
       "category": 8,
       "title": "Lawn mowing",
-      "price": "55.00"
+      "price": "55.00",
+      "duration": 45
     }
   },
   {
@@ -541,7 +596,8 @@
       "provider": 1008,
       "category": 8,
       "title": "Hedge trimming",
-      "price": "95.00"
+      "price": "95.00",
+      "duration": 90
     }
   },
   {
@@ -551,7 +607,8 @@
       "provider": 1008,
       "category": 8,
       "title": "Spring or fall clean-up",
-      "price": "240.00"
+      "price": "240.00",
+      "duration": 240
     }
   },
   {
@@ -577,7 +634,8 @@
       "service_area": "Windsor, LaSalle, Tecumseh",
       "years_experience": 5,
       "bio": "All those small jobs on your to-do list, done in one visit. Hanging shelves, assembling furniture, patching walls and more.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -587,7 +645,8 @@
       "provider": 1009,
       "category": 9,
       "title": "Mount a TV",
-      "price": "80.00"
+      "price": "80.00",
+      "duration": 60
     }
   },
   {
@@ -597,7 +656,8 @@
       "provider": 1009,
       "category": 9,
       "title": "Assemble furniture",
-      "price": "90.00"
+      "price": "90.00",
+      "duration": 90
     }
   },
   {
@@ -607,7 +667,8 @@
       "provider": 1009,
       "category": 9,
       "title": "Patch and repair drywall",
-      "price": "150.00"
+      "price": "150.00",
+      "duration": 120
     }
   },
   {
@@ -633,7 +694,8 @@
       "service_area": "Windsor, LaSalle, Tecumseh, Amherstburg",
       "years_experience": 7,
       "bio": "Careful movers for apartments and houses. We wrap your furniture, carry it safely, and set it up where you want it.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -643,7 +705,8 @@
       "provider": 1010,
       "category": 10,
       "title": "Two movers for two hours",
-      "price": "180.00"
+      "price": "180.00",
+      "duration": 120
     }
   },
   {
@@ -653,7 +716,8 @@
       "provider": 1010,
       "category": 10,
       "title": "Studio apartment move",
-      "price": "340.00"
+      "price": "340.00",
+      "duration": 240
     }
   },
   {
@@ -663,7 +727,8 @@
       "provider": 1010,
       "category": 10,
       "title": "Three bedroom home move",
-      "price": "890.00"
+      "price": "890.00",
+      "duration": 480
     }
   },
   {
@@ -689,7 +754,8 @@
       "service_area": "Windsor, Tecumseh",
       "years_experience": 10,
       "bio": "Discreet and effective treatment for ants, mice, wasps and more, with advice on how to keep them from coming back.",
-      "status": "verified"
+      "status": "verified",
+      "city": "Windsor"
     }
   },
   {
@@ -699,7 +765,8 @@
       "provider": 1011,
       "category": 11,
       "title": "Wasp nest removal",
-      "price": "145.00"
+      "price": "145.00",
+      "duration": 45
     }
   },
   {
@@ -709,7 +776,8 @@
       "provider": 1011,
       "category": 11,
       "title": "Ant treatment",
-      "price": "160.00"
+      "price": "160.00",
+      "duration": 60
     }
   },
   {
@@ -719,7 +787,8 @@
       "provider": 1011,
       "category": 11,
       "title": "Mouse control plan",
-      "price": "230.00"
+      "price": "230.00",
+      "duration": 90
     }
   }
 ]

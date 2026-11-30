@@ -60,6 +60,22 @@ class ProviderPagesTests(TestCase):
         self.assertEqual(data["services"][0]["price"], "85.00")
         self.assertNotIn("phone", data)
 
+    def test_profile_shows_city_and_service_duration(self):
+        self.plumber.city = "Windsor"
+        self.plumber.save()
+        data = self.client.get(f"/api/services/providers/{self.plumber.pk}/").json()
+        self.assertEqual(data["city"], "Windsor")
+        self.assertEqual(data["services"][0]["duration"], 60)  # the default is 60 minutes
+
+    def test_categories_send_icon_and_description(self):
+        self.plumbing.icon = "plumbing"
+        self.plumbing.description = "Leaks and drains."
+        self.plumbing.save()
+        categories = self.client.get("/api/services/categories/").json()
+        plumbing = [c for c in categories if c["name"] == "Plumbing"][0]
+        self.assertEqual(plumbing["icon"], "plumbing")
+        self.assertEqual(plumbing["description"], "Leaks and drains.")
+
     def test_unverified_or_missing_profile_is_404(self):
         self.assertEqual(self.client.get(f"/api/services/providers/{self.waiting.pk}/").status_code, 404)
         self.assertEqual(self.client.get("/api/services/providers/99999/").status_code, 404)
@@ -78,6 +94,9 @@ class FixtureTests(TestCase):
         providers = self.client.get("/api/services/providers/").json()
         self.assertEqual(len(providers), 11)
         self.assertTrue(all(provider["starting_price"] for provider in providers))
+        self.assertTrue(all(provider["city"] for provider in providers))
+        self.assertTrue(all(category.icon for category in ServiceCategory.objects.all()))
+        self.assertTrue(all(service.duration for service in Service.objects.all()))
 
     def test_sample_accounts_cannot_log_in(self):
         call_command("loaddata", settings.BASE_DIR / "fixtures" / "initial_data.json", verbosity=0)

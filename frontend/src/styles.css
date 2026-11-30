@@ -748,6 +748,8 @@ main { background: #fff; }
 .category-pill:active { transform: scale(0.97); }
 .category-pill.active { border-color: var(--orange); background: var(--orange-soft); color: var(--orange-dark); }
 .results-count { color: var(--muted); font-weight: 600; font-size: 0.9rem; margin: 18px 0 16px; }
+.category-description { margin: 16px 0 0; color: var(--text); font-size: 0.95rem; }
+.service-row-text small svg { vertical-align: -2px; }
 
 .provider-grid {
   position: relative;

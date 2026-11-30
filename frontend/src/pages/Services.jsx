@@ -84,6 +84,7 @@ export default function Services() {
   }
 
   const count = providers?.length ?? 0
+  const pickedCategory = categories.find((c) => c.name === category)
 
   return (
     <>
@@ -138,7 +139,7 @@ export default function Services() {
               aria-pressed={category === c.name}
               onClick={() => updateSearch(keyword, c.name)}
             >
-              <img src={categoryIcon(c.name)} alt="" width="26" height="26" />
+              <img src={categoryIcon(c.icon || c.name)} alt="" width="26" height="26" />
               {c.name}
             </button>
           ))}
@@ -156,6 +157,8 @@ export default function Services() {
 
         {!failed && providers !== null && (
           <>
+            {pickedCategory?.description && <p className="category-description">{pickedCategory.description}</p>}
+
             <p className="results-count" aria-live="polite">
               {count === 1 ? '1 verified pro' : `${count} verified pros`}
               {category && ` in ${category}`}
