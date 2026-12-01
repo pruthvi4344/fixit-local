@@ -120,11 +120,16 @@ class VerificationTests(APITestCase):
         self.assertNotIn("id_document", response.data)
         self.assertEqual(self.search(), [])
 
-    def test_files_are_required_the_first_time(self):
+    def test_photo_is_required_the_first_time(self):
         response = self.submit(photo=None, id_document=None)
         self.assertEqual(response.status_code, 400)
         self.assertIn("photo", response.data)
-        self.assertIn("id_document", response.data)
+        self.assertNotIn("id_document", response.data)  # the ID is no longer asked for
+
+    def test_can_submit_without_an_id_document(self):
+        response = self.submit(id_document=None)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["status"], "pending")
 
     def test_bad_document_type_is_refused(self):
         response = self.submit(id_document=fake_document("virus.exe"))

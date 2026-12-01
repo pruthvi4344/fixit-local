@@ -117,13 +117,12 @@ class ProviderProfileSerializer(serializers.ModelSerializer):
         return value
 
     def validate(self, data):
-        # Files are only needed the first time. After a rejection the provider
-        # can keep the old file and just fix what the admin asked for.
+        # The photo is only needed the first time. After a rejection the provider
+        # can keep the old photo and just fix what the admin asked for.
+        # (We no longer ask for an ID document, so it isn't required here.)
         errors = {}
         if "photo" not in data and not self.instance.photo:
             errors["photo"] = ["Please upload a profile photo."]
-        if "id_document" not in data and not self.instance.id_document:
-            errors["id_document"] = ["Please upload your ID or licence."]
         if errors:
             raise serializers.ValidationError(errors)
         return data

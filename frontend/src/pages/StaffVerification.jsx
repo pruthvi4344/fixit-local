@@ -35,10 +35,9 @@ function ProviderReviewCard({ provider, onAccept, onReject }) {
             </div>
             <p className="mb-2">{provider.bio}</p>
 
-            {provider.has_id_document ? (
+            {/* New providers don't upload an ID any more; older ones may still have one. */}
+            {provider.has_id_document && (
               <a href={`/api/accounts/providers/${provider.id}/id-document/`}>Download ID document</a>
-            ) : (
-              <span className="text-muted small">No ID document uploaded</span>
             )}
 
             {provider.status === 'rejected' && (

@@ -160,7 +160,7 @@ export default function ProviderDetail() {
               </>
             )}
             <ul className="trust-list list-unstyled">
-              <li><span className="check"><FiCheck /></span> ID reviewed by FixIt Local</li>
+              <li><span className="check"><FiCheck /></span> Approved by FixIt Local</li>
               <li><span className="check"><FiCheck /></span> {provider.years_experience} years of experience</li>
               <li><span className="check"><FiCheck /></span> Prices shown upfront</li>
             </ul>

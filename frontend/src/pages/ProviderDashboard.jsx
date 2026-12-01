@@ -48,7 +48,6 @@ export default function ProviderDashboard() {
   const [allCategories, setAllCategories] = useState([])
   const [form, setForm] = useState(emptyForm)
   const [photo, setPhoto] = useState(null)
-  const [idDocument, setIdDocument] = useState(null)
   const [errors, setErrors] = useState({})
   const [loadError, setLoadError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -111,7 +110,6 @@ export default function ProviderDashboard() {
     data.append('bio', form.bio)
     form.categories.forEach((id) => data.append('categories', id))
     if (photo) data.append('photo', photo)
-    if (idDocument) data.append('id_document', idDocument)
 
     client
       .post('/accounts/provider/profile/', data)
@@ -294,18 +292,11 @@ export default function ProviderDashboard() {
             <FieldError errors={errors} name="bio" />
           </Form.Group>
 
-          <Form.Group className="mb-3" controlId="photo">
+          <Form.Group className="mb-4" controlId="photo">
             <Form.Label>Profile photo</Form.Label>
             <Form.Control type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files[0] ?? null)} />
             {profile.photo && <Form.Text>You already uploaded a photo. Choose a new one only to replace it.</Form.Text>}
             <FieldError errors={errors} name="photo" />
-          </Form.Group>
-
-          <Form.Group className="mb-4" controlId="id_document">
-            <Form.Label>ID or licence document (PDF, JPG or PNG, up to 5 MB)</Form.Label>
-            <Form.Control type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={(e) => setIdDocument(e.target.files[0] ?? null)} />
-            {profile.has_id_document && <Form.Text>You already uploaded a document. Choose a new one only to replace it.</Form.Text>}
-            <FieldError errors={errors} name="id_document" />
           </Form.Group>
 
           <Button type="submit" className="btn-orange px-4 py-2" disabled={saving}>
