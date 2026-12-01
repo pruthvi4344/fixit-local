@@ -1,0 +1,33 @@
+# Netlify reads this file to build the React website.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# Send API calls and pictures to the Django backend on Render.
+# The browser only ever talks to Netlify, so login cookies keep working.
+# Replace YOUR-BACKEND with your Render address once Render gives you one.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/media/*"
+  to = "https://YOUR-BACKEND.onrender.com/media/:splat"
+  status = 200
+  force = true
+
+# Styles and scripts for Django's own pages (like the password reset form).
+[[redirects]]
+  from = "/static/*"
+  to = "https://YOUR-BACKEND.onrender.com/static/:splat"
+  status = 200
+  force = true
+
+# Every other address is a React page, so always load index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

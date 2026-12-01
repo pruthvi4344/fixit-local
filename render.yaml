@@ -1,0 +1,21 @@
+# Render reads this file to create the backend (Django) service.
+services:
+  - type: web
+    name: fixit-local-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn fixitlocal.wsgi
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Paste these two on Render: your Supabase link and your Netlify address.
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false

@@ -59,7 +59,7 @@ export default function Login() {
 
         <div className="text-end mb-4">
           <a
-            href="http://127.0.0.1:8000/api/accounts/password_reset/"
+            href="/api/accounts/password_reset/"
             className="text-orange small text-decoration-none"
           >
             Forgot password?
