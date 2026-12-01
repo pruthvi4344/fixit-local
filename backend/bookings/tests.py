@@ -25,6 +25,9 @@ class BookingFlowTests(APITestCase):
         self.slot = TimeSlot.objects.create(
             provider=self.provider, date=self.tomorrow, start_time="09:00", end_time="10:00"
         )
+        self.service = Service.objects.create(
+            provider=self.provider, category=self.category, title="Fix a leak", price=50
+        )
 
     def make_provider(self, email, status):
         user = User.objects.create_user(email, password=PASSWORD)
@@ -33,10 +36,68 @@ class BookingFlowTests(APITestCase):
     def login(self, user):
         self.client.force_login(user)
 
+    def book(self, slot, **extra):
+        """Books a slot the way the booking form does."""
+        data = {"slot": slot.id, "service": self.service.id, "address": "1 Main St", "note": "Kitchen tap"}
+        data.update(extra)
+        return self.client.post("/api/bookings/", data)
+
+    # --- booking details (Deep) ---------------------------------------
+    def test_booking_saves_service_address_and_note(self):
+        self.login(self.customer)
+        data = self.book(self.slot).json()
+        self.assertEqual(data["service_title"], "Fix a leak")
+        self.assertEqual(data["address"], "1 Main St")
+        self.assertEqual(data["note"], "Kitchen tap")
+        self.assertEqual(Booking.objects.get().provider, self.provider)
+
+    def test_booking_needs_address_and_own_service(self):
+        other_service = Service.objects.create(
+            provider=self.other_provider, category=self.category, title="Paint", price=10
+        )
+        self.login(self.customer)
+        self.assertEqual(self.book(self.slot, address="  ").status_code, 400)
+        self.assertEqual(self.book(self.slot, service=other_service.id).status_code, 400)
+        self.assertEqual(Booking.objects.count(), 0)
+        self.slot.refresh_from_db()
+        self.assertFalse(self.slot.is_booked)
+
+    # --- complete / cancel (Deep) -------------------------------------
+    def test_provider_completes_only_accepted_booking(self):
+        booking = Booking.objects.create(customer=self.customer, slot=self.slot)
+        self.login(self.provider.user)
+        # Can't complete before accepting.
+        self.assertEqual(self.client.post(f"/api/bookings/{booking.id}/complete/").status_code, 400)
+        self.client.post(f"/api/bookings/{booking.id}/accept/")
+        self.assertEqual(self.client.post(f"/api/bookings/{booking.id}/complete/").status_code, 200)
+        booking.refresh_from_db()
+        self.assertEqual(booking.status, "completed")
+        # Another provider can't complete it.
+        self.login(self.other_provider.user)
+        self.assertEqual(self.client.post(f"/api/bookings/{booking.id}/complete/").status_code, 404)
+
+    def test_customer_cancels_and_slot_is_free_again(self):
+        self.login(self.customer)
+        booking_id = self.book(self.slot).json()["id"]
+        self.assertEqual(self.client.post(f"/api/bookings/{booking_id}/cancel/").status_code, 200)
+        self.slot.refresh_from_db()
+        self.assertFalse(self.slot.is_booked)
+        self.assertEqual(Booking.objects.get(pk=booking_id).status, "cancelled")
+        # Someone else can now book the same slot.
+        self.login(self.customer2)
+        self.assertEqual(self.book(self.slot).status_code, 201)
+
+    def test_cannot_cancel_someone_elses_or_completed_booking(self):
+        booking = Booking.objects.create(customer=self.customer, slot=self.slot, status="completed")
+        self.login(self.customer2)
+        self.assertEqual(self.client.post(f"/api/bookings/{booking.id}/cancel/").status_code, 404)
+        self.login(self.customer)
+        self.assertEqual(self.client.post(f"/api/bookings/{booking.id}/cancel/").status_code, 400)
+
     # --- booking -------------------------------------------------------
     def test_customer_books_a_free_slot(self):
         self.login(self.customer)
-        response = self.client.post("/api/bookings/", {"slot": self.slot.id})
+        response = self.book(self.slot)
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.json()["status"], "pending")
         self.slot.refresh_from_db()
@@ -45,20 +106,20 @@ class BookingFlowTests(APITestCase):
 
     def test_booked_slot_cannot_be_booked_again(self):
         self.login(self.customer)
-        self.client.post("/api/bookings/", {"slot": self.slot.id})
+        self.book(self.slot)
         self.login(self.customer2)
-        response = self.client.post("/api/bookings/", {"slot": self.slot.id})
+        response = self.book(self.slot)
         self.assertEqual(response.status_code, 409)
         self.assertEqual(Booking.objects.count(), 1)
 
     def test_guest_cannot_book(self):
-        response = self.client.post("/api/bookings/", {"slot": self.slot.id})
+        response = self.book(self.slot)
         self.assertIn(response.status_code, (401, 403))
         self.assertEqual(Booking.objects.count(), 0)
 
     def test_provider_cannot_book(self):
         self.login(self.other_provider.user)
-        response = self.client.post("/api/bookings/", {"slot": self.slot.id})
+        response = self.book(self.slot)
         self.assertEqual(response.status_code, 403)
 
     def test_cannot_book_unverified_provider_or_past_slot(self):
@@ -69,8 +130,8 @@ class BookingFlowTests(APITestCase):
             provider=self.provider, date=timezone.localdate() - timedelta(days=1), start_time="09:00", end_time="10:00"
         )
         self.login(self.customer)
-        self.assertEqual(self.client.post("/api/bookings/", {"slot": hidden.id}).status_code, 404)
-        self.assertEqual(self.client.post("/api/bookings/", {"slot": past.id}).status_code, 400)
+        self.assertEqual(self.book(hidden).status_code, 404)
+        self.assertEqual(self.book(past).status_code, 400)
         self.assertEqual(self.client.post("/api/bookings/", {}).status_code, 400)
 
     # --- public free slots --------------------------------------------

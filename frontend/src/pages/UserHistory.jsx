@@ -44,7 +44,7 @@ export default function UserHistory() {
   return (
     <div className="container-xl page-body">
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-        <h1 className="mb-0">My history</h1>
+        <h1 className="mb-0" style={{ fontSize: '2rem'}}>My history</h1>
         {hasItems && (
           <button type="button" className="btn btn-outline-secondary" onClick={clearHistory}>
             <FiTrash2 className="me-1" /> Clear history

@@ -8,6 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.models import ProviderProfile
+from services.models import Service
 
 from .models import Booking, TimeSlot
 from .serializers import BookingSerializer, TimeSlotSerializer
@@ -78,7 +79,10 @@ class MySlotDetailView(generics.DestroyAPIView):
 
 
 class BookingCreateView(APIView):
-    """A customer books a free slot: creates a Pending booking and marks the slot taken."""
+    """A customer books a free slot: creates a Pending booking and marks the slot taken.
+
+    The customer sends: slot (id), service (id), address and an optional note.
+    """
 
     permission_classes = [IsCustomer]
 
@@ -90,6 +94,12 @@ class BookingCreateView(APIView):
             slot_id = int(slot_id)
         except (TypeError, ValueError):
             return Response({"slot": ["Invalid slot."]}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Deep: the provider needs to know where to go.
+        address = str(request.data.get("address", "")).strip()
+        if not address:
+            return Response({"address": ["Enter the address for the job."]}, status=status.HTTP_400_BAD_REQUEST)
+        note = str(request.data.get("note", "")).strip()
 
         with transaction.atomic():
             # Locking the row stops two customers booking the same slot at once.
@@ -104,44 +114,96 @@ class BookingCreateView(APIView):
                 return Response({"detail": "Sorry, that slot was just taken."}, status=status.HTTP_409_CONFLICT)
             if not future_slots().filter(pk=slot.pk).exists():
                 return Response({"detail": "That time has already passed."}, status=status.HTTP_400_BAD_REQUEST)
-            booking = Booking.objects.create(customer=request.user, slot=slot)
+
+            # The service must be one of this provider's own services.
+            service = Service.objects.filter(pk=request.data.get("service") or None, provider=slot.provider).first()
+            if service is None:
+                return Response({"service": ["Choose one of this provider's services."]}, status=status.HTTP_400_BAD_REQUEST)
+
+            booking = Booking.objects.create(
+                customer=request.user,
+                provider=slot.provider,
+                service=service,
+                slot=slot,
+                address=address,
+                note=note,
+            )
             slot.is_booked = True
             slot.save(update_fields=["is_booked"])
 
         return Response(BookingSerializer(booking).data, status=status.HTTP_201_CREATED)
 
 
+# Loads everything the serializer needs in one query instead of one per booking.
+BOOKING_RELATED = ["slot", "provider", "service", "customer", "review"]
+
+
 class MyBookingsView(generics.ListAPIView):
-    """The customer's My Bookings page."""
+    """The customer's My Bookings page: every booking they made, with its status."""
 
     serializer_class = BookingSerializer
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return Booking.objects.filter(customer=self.request.user).select_related("slot__provider", "customer")
+        return Booking.objects.filter(customer=self.request.user).select_related(*BOOKING_RELATED)
 
 
 class IncomingBookingsView(generics.ListAPIView):
-    """Bookings made on the logged-in provider's slots (dashboard)."""
+    """Bookings made with the logged-in provider (dashboard)."""
 
     serializer_class = BookingSerializer
     permission_classes = [IsProvider]
 
     def get_queryset(self):
-        return Booking.objects.filter(slot__provider=self.request.user.provider_profile).select_related(
-            "slot__provider", "customer"
-        )
+        return Booking.objects.filter(provider=self.request.user.provider_profile).select_related(*BOOKING_RELATED)
+
+
+# ---------------------------------------------------------------------------
+# Changing a booking's status (Deep).
+# Each action only works from the right starting status:
+#   Accept:   Pending            -> Accepted   (provider)
+#   Complete: Accepted           -> Completed  (provider)
+#   Cancel:   Pending / Accepted -> Cancelled  (customer, frees the slot)
+# ---------------------------------------------------------------------------
 
 
 class AcceptBookingView(APIView):
     permission_classes = [IsProvider]
 
     def post(self, request, pk):
-        booking = get_object_or_404(
-            Booking.objects.select_related("slot__provider", "customer"),
-            pk=pk,
-            slot__provider=request.user.provider_profile,
-        )
+        # Filtering by provider means a provider can only touch their own bookings (others get 404).
+        booking = get_object_or_404(Booking, pk=pk, provider=request.user.provider_profile)
+        if booking.status != Booking.Status.PENDING:
+            return Response({"detail": "Only a pending booking can be accepted."}, status=status.HTTP_400_BAD_REQUEST)
         booking.status = Booking.Status.ACCEPTED
         booking.save(update_fields=["status"])
+        return Response(BookingSerializer(booking).data)
+
+
+class CompleteBookingView(APIView):
+    permission_classes = [IsProvider]
+
+    def post(self, request, pk):
+        booking = get_object_or_404(Booking, pk=pk, provider=request.user.provider_profile)
+        if booking.status != Booking.Status.ACCEPTED:
+            return Response({"detail": "Accept the booking before completing it."}, status=status.HTTP_400_BAD_REQUEST)
+        booking.status = Booking.Status.COMPLETED
+        booking.save(update_fields=["status"])
+        return Response(BookingSerializer(booking).data)
+
+
+class CancelBookingView(APIView):
+    permission_classes = [IsCustomer]
+
+    def post(self, request, pk):
+        booking = get_object_or_404(Booking, pk=pk, customer=request.user)
+        if booking.status not in (Booking.Status.PENDING, Booking.Status.ACCEPTED):
+            return Response({"detail": "This booking can't be cancelled any more."}, status=status.HTTP_400_BAD_REQUEST)
+
+        with transaction.atomic():
+            booking.status = Booking.Status.CANCELLED
+            booking.save(update_fields=["status"])
+            # Give the slot back so another customer can book it.
+            booking.slot.is_booked = False
+            booking.slot.save(update_fields=["is_booked"])
         return Response(BookingSerializer(booking).data)

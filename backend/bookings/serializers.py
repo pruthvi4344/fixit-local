@@ -33,17 +33,26 @@ class BookingSerializer(serializers.ModelSerializer):
     date = serializers.DateField(source="slot.date", read_only=True)
     start_time = serializers.TimeField(source="slot.start_time", read_only=True)
     end_time = serializers.TimeField(source="slot.end_time", read_only=True)
-    provider_id = serializers.IntegerField(source="slot.provider.id", read_only=True)
-    provider_name = serializers.CharField(source="slot.provider.business_name", read_only=True)
+    provider_id = serializers.IntegerField(source="provider.id", read_only=True)
+    provider_name = serializers.CharField(source="provider.business_name", read_only=True)
+    service_title = serializers.CharField(source="service.title", read_only=True, default="")
     customer_name = serializers.SerializerMethodField()
     status_label = serializers.CharField(source="get_status_display", read_only=True)
+    # Deep: lets My Bookings show "Leave a review" or the stars already given.
+    review_rating = serializers.SerializerMethodField()
 
     class Meta:
         model = Booking
         fields = [
             "id", "status", "status_label", "created_at", "slot_id", "date", "start_time", "end_time",
-            "provider_id", "provider_name", "customer_name",
+            "provider_id", "provider_name", "service_title", "address", "note", "customer_name",
+            "review_rating",
         ]
 
     def get_customer_name(self, booking):
         return booking.customer.first_name or booking.customer.username
+
+    def get_review_rating(self, booking):
+        # None means "not reviewed yet".
+        review = getattr(booking, "review", None)
+        return review.rating if review else None

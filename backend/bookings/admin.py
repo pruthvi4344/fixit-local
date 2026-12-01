@@ -11,5 +11,5 @@ class TimeSlotAdmin(admin.ModelAdmin):
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ["customer", "slot", "status", "created_at"]
+    list_display = ["customer", "provider", "service", "slot", "status", "created_at"]
     list_filter = ["status"]
