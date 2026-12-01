@@ -1,10 +1,11 @@
-// Owner: Devarsh
+// Owner: Devarsh (Complete button, service / address / note: Deep)
 import { useEffect, useState } from 'react'
 import { Alert, Badge, Button, Card, Table } from 'react-bootstrap'
 import client from '../api/client.js'
 import { formatDate, formatTime, statusVariant } from './bookingHelpers.js'
 
-// Dashboard section: new bookings from customers, with an Accept button.
+// Dashboard section: bookings from customers.
+// Pending -> provider clicks Accept. Accepted -> provider clicks Complete when the job is done.
 export default function ProviderBookingsPanel() {
   const [bookings, setBookings] = useState([])
   const [error, setError] = useState('')
@@ -19,12 +20,13 @@ export default function ProviderBookingsPanel() {
     load()
   }, [])
 
-  const handleAccept = (id) => {
+  // action is "accept" or "complete": the same URL pattern on the server.
+  const changeStatus = (id, action) => {
     setError('')
     client
-      .post(`/bookings/${id}/accept/`)
+      .post(`/bookings/${id}/${action}/`)
       .then(load)
-      .catch(() => setError('Could not accept this booking, please try again.'))
+      .catch((err) => setError(err.response?.data?.detail ?? 'Could not update this booking, please try again.'))
   }
 
   const pending = bookings.filter((b) => b.status === 'pending').length
@@ -43,18 +45,29 @@ export default function ProviderBookingsPanel() {
         ) : (
           <Table responsive striped className="mb-0 align-middle">
             <thead>
-              <tr><th>Customer</th><th>Date</th><th>Time</th><th>Status</th><th className="text-end">Actions</th></tr>
+              <tr>
+                <th>Customer</th><th>Service</th><th>Date</th><th>Time</th><th>Address</th><th>Status</th>
+                <th className="text-end">Actions</th>
+              </tr>
             </thead>
             <tbody>
               {bookings.map((b) => (
                 <tr key={b.id}>
                   <td>{b.customer_name}</td>
+                  <td>{b.service_title || '-'}</td>
                   <td>{formatDate(b.date)}</td>
                   <td>{formatTime(b.start_time)} - {formatTime(b.end_time)}</td>
+                  <td>
+                    {b.address || '-'}
+                    {b.note && <div className="small text-muted">Note: {b.note}</div>}
+                  </td>
                   <td><Badge bg={statusVariant[b.status] ?? 'secondary'}>{b.status_label}</Badge></td>
                   <td className="text-end">
                     {b.status === 'pending' && (
-                      <Button size="sm" variant="success" onClick={() => handleAccept(b.id)}>Accept</Button>
+                      <Button size="sm" variant="success" onClick={() => changeStatus(b.id, 'accept')}>Accept</Button>
+                    )}
+                    {b.status === 'accepted' && (
+                      <Button size="sm" variant="primary" onClick={() => changeStatus(b.id, 'complete')}>Complete</Button>
                     )}
                   </td>
                 </tr>

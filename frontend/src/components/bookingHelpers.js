@@ -12,4 +12,7 @@ export function formatTime(value) {
   return new Date(2000, 0, 1, h, m).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
 }
 
-export const statusVariant = { pending: 'warning', accepted: 'success' }
+export const statusVariant = { pending: 'warning', accepted: 'success', completed: 'primary', cancelled: 'secondary' }
+
+// 4 -> "★★★★☆"
+export const stars = (rating) => '★'.repeat(rating) + '☆'.repeat(5 - rating)

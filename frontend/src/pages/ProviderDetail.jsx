@@ -9,6 +9,8 @@ import ProviderAvatar from '../components/ProviderAvatar.jsx'
 import { categoryIcon, formatDuration, formatPrice } from '../components/providerHelpers.js'
 import { Float, Reveal } from '../components/shared.jsx'
 import SlotPicker from '../components/SlotPicker.jsx'
+import FavouriteButton from '../components/FavouriteButton.jsx'
+import ProviderReviews from '../components/ProviderReviews.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 
 function LoadingProfile() {
@@ -145,7 +147,8 @@ export default function ProviderDetail() {
             </ul>
           </section>
 
-          <SlotPicker providerId={provider.id} />
+          <SlotPicker providerId={provider.id} services={provider.services} />
+          <ProviderReviews providerId={provider.id} />
         </div>
 
         <aside>
@@ -166,6 +169,7 @@ export default function ProviderDetail() {
                 Book {provider.name.split(' ')[0]} <FiArrowRight />
               </a>
             )}
+            <FavouriteButton providerId={provider.id} />
           </Reveal>
         </aside>
       </div>
