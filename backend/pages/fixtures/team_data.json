@@ -1,0 +1,52 @@
+[
+  {
+    "model": "pages.teammember",
+    "pk": 1,
+    "fields": {
+      "name": "Pruthviraj",
+      "role": "Lead Backend & Architecture Developer",
+      "photo": "team/pruthviraj.jpg",
+      "short_bio": "Designed the core FixIt Local database schema, service listings, and provider profile architecture."
+    }
+  },
+  {
+    "model": "pages.teammember",
+    "pk": 2,
+    "fields": {
+      "name": "Devarsh",
+      "role": "Provider Verification & Admin Workflows",
+      "photo": "team/devarsh.jfif",
+      "short_bio": "Built the provider verification pipeline and staff review dashboard to ensure trusted local professionals."
+    }
+  },
+  {
+    "model": "pages.teammember",
+    "pk": 3,
+    "fields": {
+      "name": "Yashkumar",
+      "role": "Provider Scheduling & Tools Developer",
+      "photo": "team/yashkumar.jfif",
+      "short_bio": "Developed provider service management tools and real-time availability slot scheduling."
+    }
+  },
+  {
+    "model": "pages.teammember",
+    "pk": 4,
+    "fields": {
+      "name": "Deep",
+      "role": "Customer Experience & Booking Systems",
+      "photo": "team/deep.jfif",
+      "short_bio": "Implemented service search, customer booking flows, user history tracking, and verified reviews."
+    }
+  },
+  {
+    "model": "pages.teammember",
+    "pk": 5,
+    "fields": {
+      "name": "Haris",
+      "role": "Full-Stack Developer — Auth, Profiles & Public Pages",
+      "photo": "team/haris.jpg",
+      "short_bio": "Built user account management, profile editing, password recovery, and the public informational pages."
+    }
+  }
+]

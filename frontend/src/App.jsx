@@ -11,7 +11,6 @@ import MyBookings from './pages/MyBookings.jsx'
 import ProviderDashboard from './pages/ProviderDashboard.jsx'
 import Login from './pages/Login.jsx'
 import Signup from './pages/Signup.jsx'
-import ForgotPassword from './pages/ForgotPassword.jsx'
 import Review from './pages/Review.jsx'
 import Favourites from './pages/Favourites.jsx'
 import UserHistory from './pages/UserHistory.jsx'
@@ -20,6 +19,7 @@ import Contact from './pages/Contact.jsx'
 import Team from './pages/Team.jsx'
 import StaffVerification from './pages/StaffVerification.jsx'
 import client from './api/client.js'
+import Privacy from './pages/Privacy.jsx'
 
 // Scroll to #section links (e.g. /#services), or to the top on page change.
 function ScrollManager() {
@@ -47,7 +47,7 @@ function PageLayout() {
 export default function App() {
   // Count one visit each time the site is opened (for My History).
   useEffect(() => {
-    client.get('/history/visit/').catch(() => {})
+    client.get('/history/visit/').catch(() => { })
   }, [])
 
   return (
@@ -64,11 +64,12 @@ export default function App() {
           <Route element={<PageLayout />}>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
+
             <Route path="/history" element={<UserHistory />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/team" element={<Team />} />
+            <Route path="/privacy" element={<Privacy />} />
 
             <Route element={<ProtectedRoute />}>
               <Route path="/my-bookings" element={<MyBookings />} />
@@ -79,7 +80,7 @@ export default function App() {
             <Route element={<ProtectedRoute role="provider" />}>
               <Route path="/dashboard" element={<ProviderDashboard />} />
             </Route>
-            
+
             {/* Staff only: accept or reject providers */}
             <Route element={<ProtectedRoute staff />}>
               <Route path="/staff/verification" element={<StaffVerification />} />

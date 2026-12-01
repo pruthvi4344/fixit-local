@@ -85,8 +85,9 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} FixIt Local · Group 9. All rights reserved.</span>
           <div className="d-flex gap-4">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/about">About</Link>
+            <Link to="/team">Team</Link>
             <Link to="/contact">Contact</Link>
           </div>
         </div>

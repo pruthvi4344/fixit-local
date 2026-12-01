@@ -46,16 +46,26 @@ export default function Login() {
           <Form.Control type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
         </Form.Group>
 
-        <Form.Group className="mb-4" controlId="password">
+        <Form.Group className="mb-2" controlId="password">
           <Form.Label>Password</Form.Label>
-          <Form.Control type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
+          <Form.Control
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
         </Form.Group>
 
         <div className="text-end mb-4">
-          <Link to="/forgot-password" className="text-orange small">
+          <a
+            href="http://127.0.0.1:8000/api/accounts/password_reset/"
+            className="text-orange small text-decoration-none"
+          >
             Forgot password?
-          </Link>
+          </a>
         </div>
+
 
         <Button type="submit" className="btn-orange w-100 py-2" disabled={saving}>
           {saving ? 'Logging in...' : 'Log In'}
