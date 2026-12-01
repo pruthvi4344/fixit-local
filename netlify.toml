@@ -6,23 +6,23 @@
 
 # Send API calls and pictures to the Django backend on Render.
 # The browser only ever talks to Netlify, so login cookies keep working.
-# Replace YOUR-BACKEND with your Render address once Render gives you one.
+# Our backend on Render: https://fixit-local-backend.onrender.com
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-BACKEND.onrender.com/api/:splat"
+  to = "https://fixit-local-backend.onrender.com/api/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/media/*"
-  to = "https://YOUR-BACKEND.onrender.com/media/:splat"
+  to = "https://fixit-local-backend.onrender.com/media/:splat"
   status = 200
   force = true
 
 # Styles and scripts for Django's own pages (like the password reset form).
 [[redirects]]
   from = "/static/*"
-  to = "https://YOUR-BACKEND.onrender.com/static/:splat"
+  to = "https://fixit-local-backend.onrender.com/static/:splat"
   status = 200
   force = true
 
