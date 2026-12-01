@@ -4,9 +4,9 @@
     "pk": 1,
     "fields": {
       "name": "Pruthviraj",
-      "role": "Lead Backend & Architecture Developer",
+      "role": "Project Setup, Services & Provider Profiles",
       "photo": "team/pruthviraj.jpg",
-      "short_bio": "Designed the core FixIt Local database schema, service listings, and provider profile architecture."
+      "short_bio": "Set up the Django and React project and the landing page, built the provider, category and service models with sample data, and made the services page and provider profile pages."
     }
   },
   {
@@ -14,9 +14,9 @@
     "pk": 2,
     "fields": {
       "name": "Devarsh",
-      "role": "Provider Verification & Admin Workflows",
+      "role": "Provider Services & Time Slots",
       "photo": "team/devarsh.jfif",
-      "short_bio": "Built the provider verification pipeline and staff review dashboard to ensure trusted local professionals."
+      "short_bio": "Built the My Services section where providers add, edit and delete their services, and the time slots that show on their profile."
     }
   },
   {
@@ -24,9 +24,9 @@
     "pk": 3,
     "fields": {
       "name": "Yashkumar",
-      "role": "Provider Scheduling & Tools Developer",
+      "role": "Provider Verification & Dashboard",
       "photo": "team/yashkumar.jfif",
-      "short_bio": "Developed provider service management tools and real-time availability slot scheduling."
+      "short_bio": "Built the provider dashboard with its status banner, the verification form, and the staff page to accept or reject providers."
     }
   },
   {
@@ -34,9 +34,9 @@
     "pk": 4,
     "fields": {
       "name": "Deep",
-      "role": "Customer Experience & Booking Systems",
+      "role": "Search, Booking & Reviews",
       "photo": "team/deep.jfif",
-      "short_bio": "Implemented service search, customer booking flows, user history tracking, and verified reviews."
+      "short_bio": "Built the search bar and category drop-down, My History, booking, My Bookings with Accept and Complete, and reviews and favourites."
     }
   },
   {
@@ -44,9 +44,9 @@
     "pk": 5,
     "fields": {
       "name": "Haris",
-      "role": "Full-Stack Developer — Auth, Profiles & Public Pages",
+      "role": "Login, Accounts & Public Pages",
       "photo": "team/haris.jpg",
-      "short_bio": "Built user account management, profile editing, password recovery, and the public informational pages."
+      "short_bio": "Built login, logout, the redirect after login and forgot password, plus the About, Contact, Team and Privacy pages and the footer links."
     }
   }
 ]

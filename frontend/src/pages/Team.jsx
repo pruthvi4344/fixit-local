@@ -47,8 +47,7 @@ export default function Team() {
                     style={{ width: '110px', height: '110px', objectFit: 'cover' }}
                   />
                   <h2 className="h5 fw-bold mb-1">{member.name}</h2>
-                  <p className="text-orange small fw-semibold mb-3">{member.role}</p>
-                  <p className="text-muted small mb-0">{member.short_bio}</p>
+                  <p className="text-orange small fw-semibold mb-0">{member.role}</p>
                 </Card.Body>
               </Card>
             </Col>
